@@ -1,0 +1,38 @@
+body {
+  margin: 0;
+  padding: 12px;
+  background: #0b0e17;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header, h4, .error { text-align: center; }
+h2, h4 { margin: 8px; }
+#connection-status { margin-bottom: 8px; }
+.connected { color: #00c853; font-weight: bold; }
+.error { color: #ff5252; }
+#last-updated { color: #94a3b8; margin-bottom: 15px; }
+main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+section {
+  background: #131722;
+  border: 1px solid #252a36;
+  border-radius: 8px;
+  padding: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+.chart { height: var(--height, 420px); }
+img {
+  display: block;
+  width: 100%;
+  height: calc(var(--height, 420px) - 45px);
+  object-fit: contain;
+  background: black;
+  border-radius: 5px;
+}
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+}

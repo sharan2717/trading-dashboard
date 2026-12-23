@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JustMarkets Live Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script defer src="{{ url_for('plotly') }}"></script>
+  <script defer src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</head>
+<body>
+  <header>
+    <h2>JustMarkets Live Market Dashboard</h2>
+    <div id="connection-status" role="status">Connecting to MT5…</div>
+    <div id="last-updated">Waiting for data…</div>
+  </header>
+  <main data-url="{{ url_for('data') }}" data-refresh="{{ settings.REFRESH_INTERVAL }}"
+        data-height="{{ settings.CHART_HEIGHT }}" data-timeframe="{{ settings.TIMEFRAME }}">
+    {% for symbol in settings.SYMBOLS %}
+      {% if loop.index0 in [1, 3] %}
+        {% set number = loop.index // 2 %}
+        <section>
+          <h4>LIVE VIDEO FEED {{ number }}</h4>
+          <img src="{{ feeds[number - 1] }}" alt="Live video feed {{ number }} unavailable">
+        </section>
+      {% endif %}
+      {% if symbol in active %}
+        <section><div class="chart" aria-label="{{ symbol }}"></div></section>
+      {% else %}
+        <section class="error">{{ symbol }} unavailable</section>
+      {% endif %}
+    {% endfor %}
+  </main>
+</body>
+</html>
